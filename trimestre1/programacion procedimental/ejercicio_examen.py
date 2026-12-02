@@ -28,7 +28,7 @@ def evaluar_arbol(exp: list ) -> int:
     if type(derecha) == list:
         derecha = evaluar_arbol(derecha)
 
-    match operador:
+    match operador: 
         case '+':
             return izquierda + derecha
         case '-':
@@ -39,3 +39,19 @@ def evaluar_arbol(exp: list ) -> int:
 def test_evaluar_arbol():
     assert evaluar_arbol(["+", ["*", 2, 3], 5]) == 11
     assert evaluar_arbol(["+", ["-", 4, ["*", 2, 3]], 5]) == 3
+
+"""
+Otra manera de hacerlo es asi:
+
+def evaluar_arbol(exp: list|int) -> int:
+    if type(exp) == int:
+        return exp
+    op, op1, op2 = exp
+    op1 = evaluar_arbol(op1)
+    op2 = evaluar_arbol(op2)
+    match op:
+        case '+': return op1 + op2
+        case '-': return op1 - op2
+        case '*': return op1 * op2
+        case '_': raise ValueError('Operador Incorrecto')
+"""
